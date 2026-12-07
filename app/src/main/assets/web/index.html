@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>BoxPhone</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- LISTE -->
+<main id="listView">
+  <header class="top">
+    <div>
+      <h1>BoxPhone</h1>
+      <p class="sub">Telefonda x86 sanal makineler · çevrimdışı</p>
+    </div>
+    <button id="btnNew" class="btn primary">+ Yeni</button>
+  </header>
+  <section id="vmList" class="cards"></section>
+  <p id="emptyHint" class="hint" hidden>Henüz sanal makine yok. “+ Yeni” ile ISO veya disket imajı ekleyin.</p>
+  <p class="hint small">Emülatör: v86 (JavaScript). Tam hız beklemeyin; DUMAN OS gibi hafif sistemler için idealdir.</p>
+</main>
+
+<!-- YENİ VM -->
+<dialog id="newDlg">
+  <form method="dialog" id="newForm">
+    <h2>Yeni sanal makine</h2>
+    <label>Ad <input id="fName" required maxlength="40" placeholder="Örn. DUMAN OS"></label>
+    <label>Kaynak
+      <select id="fSource">
+        <option value="builtin">DUMAN OS 0.22.0 (yerleşik)</option>
+        <option value="file">Telefondan dosya seç…</option>
+      </select>
+    </label>
+    <div id="fileRow" hidden>
+      <label>İmaj türü
+        <select id="fKind">
+          <option value="cdrom">ISO (CD-ROM)</option>
+          <option value="floppy">Disket imajı (.img/.ima)</option>
+          <option value="hdd">Sabit disk imajı</option>
+        </select>
+      </label>
+      <button type="button" id="btnPick" class="btn">Dosya seç</button>
+      <span id="pickedName" class="hint small">Seçilmedi</span>
+      <input type="file" id="filePicker" hidden>
+    </div>
+    <label>RAM
+      <select id="fRam">
+        <option>32</option><option selected>64</option><option>128</option>
+        <option>256</option><option>512</option>
+      </select> MB
+    </label>
+    <div class="row end">
+      <button type="button" id="btnCancel" class="btn">Vazgeç</button>
+      <button type="submit" class="btn primary">Oluştur</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ÇALIŞMA EKRANI -->
+<main id="runView" hidden>
+  <header class="bar">
+    <button id="btnStop" class="btn small">← Liste</button>
+    <strong id="runTitle">VM</strong>
+    <span id="runState" class="chip">Başlıyor…</span>
+  </header>
+
+  <div id="screenWrap">
+    <div id="screen"><div></div><canvas></canvas></div>
+  </div>
+
+  <div id="serialPanel" hidden>
+    <pre id="serialLog"></pre>
+    <form id="serialForm" autocomplete="off">
+      <input id="serialInput" placeholder="Seri porta yaz ve Enter" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button class="btn small primary">Gönder</button>
+    </form>
+  </div>
+
+  <div class="keys" id="keyRow">
+    <button data-k="kbd" class="btn small">⌨</button>
+    <button data-k="Escape" class="btn small">Esc</button>
+    <button data-k="Tab" class="btn small">Tab</button>
+    <button data-k="Ctrl" class="btn small" id="btnCtrl">Ctrl</button>
+    <button data-k="ArrowUp" class="btn small">↑</button>
+    <button data-k="ArrowDown" class="btn small">↓</button>
+    <button data-k="ArrowLeft" class="btn small">←</button>
+    <button data-k="ArrowRight" class="btn small">→</button>
+    <button data-k="Backspace" class="btn small">⌫</button>
+    <button data-k="Enter" class="btn small">⏎</button>
+  </div>
+  <div class="keys" id="ctlRow">
+    <button id="btnPause" class="btn small">⏸ Duraklat</button>
+    <button id="btnReset" class="btn small">↻ Sıfırla</button>
+    <button id="btnSerial" class="btn small">Seri konsol</button>
+    <label class="chk"><input type="checkbox" id="chkSerialIn"> Klavye→seri</label>
+  </div>
+  <input id="kb" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-hidden="true">
+</main>
+
+<script src="v86/libv86.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
